@@ -14,7 +14,6 @@
     <main class="game">
         <header class="banner">
             <h1>MUSHROOMDLE</h1>
-            <h1>MUSHROOMDLE</h1>
             <p>Daily fungus. Guess the mystery mushroom</p>
         </header>
 

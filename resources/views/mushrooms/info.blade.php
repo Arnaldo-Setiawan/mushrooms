@@ -45,9 +45,9 @@
                             @endforeach
                         </p>
                         <p class="class-text">
-                            Habitats
+                            Habitats include: 
                             @foreach ($mushroom->habitat as $habitat)
-                                <span class="badge rounded-pill text-bg-primary">
+                                <span class="badge rounded-pill text-bg-success">
                                     {{ $habitats[$habitat] }}
                                 </span>
                             @endforeach
@@ -83,13 +83,13 @@
                                         Shape may be
                                         <br>
                                         @foreach($mushroom->cap->cap_shape as $cap_shape)
-                                            <span class="badge rounded-pill text-bg-primary">{{ $capshape[$cap_shape] }}</span>
+                                            <span class="badge rounded-pill text-bg-success">{{ $capshape[$cap_shape] }}</span>
                                         @endforeach
                                     </p>
                                     <p class="card-text">Surface texture
                                         <br>
                                         @foreach ($mushroom->cap->cap_suriace as $caps)
-                                            <span class="badge rounded-pill text-bg-primary">{{ $capsurface[$caps] }}</span>
+                                            <span class="badge rounded-pill text-bg-success">{{ $capsurface[$caps] }}</span>
                                         @endforeach
                                     </p>
                                 </div>
@@ -104,7 +104,7 @@
                                         Gill colour may be
                                         <br>
                                         @foreach ($mushroom->gill->gill_color as $gc)
-                                            <span class="badge rounded-pill text-bg-secondary">
+                                            <span class="badge rounded-pill text-bg-success">
                                                 {{$available_colors[$gc] }}
                                             </span>
                                         @endforeach
@@ -113,7 +113,7 @@
                                         Gill attachment:
                                         <br>
                                         @foreach ($mushroom->gill->gill_attachment as $ga)
-                                            <span class="badge rounded-pill text-bg-secondary">
+                                            <span class="badge rounded-pill text-bg-success">
                                                 {{$gillA[$ga]}}
                                             </span>
                                         @endforeach
@@ -123,7 +123,7 @@
                                         Gill spacing is
                                         <br>
                                         @foreach ($mushroom->gill->gill_spacing as $gs)
-                                            <span class="badge rounded-pill text-bg-secondary">
+                                            <span class="badge rounded-pill text-bg-success">
                                                 {{ $gillSpacing[$gs] }}
                                             </span>
                                         @endforeach
@@ -162,7 +162,7 @@
                                         <br>
                                         
                                         @foreach ($mushroom->stem->stem_root as $sr)
-                                            <span class="badge text-bg-primary">{{ $stemRoot[$sr] }}</span>
+                                            <span class="badge text-bg-success">{{ $stemRoot[$sr] }}</span>
 
                                         @endforeach
                                     </p>
@@ -173,16 +173,16 @@
                                         @else
                                             <br>
                                             @foreach ($mushroom->stem->stem_surface as $su)
-                                                <span class="badge text-bg-primary">
+                                                <span class="badge text-bg-success">
                                                     {{$capsurface[$su] }}
                                                 </span>
                                             @endforeach
                                         @endif
                                     </p>
                                     <p class="card-text">
-                                        Stem colour
+                                        Stem colour may be
                                         @foreach ($mushroom->stem->stem_color as $ga)
-                                            <span class="badge text-bg-primary">{{$available_colors[trim($ga)] }}</span>
+                                            <span class="badge text-bg-success">{{$available_colors[trim($ga)] }}</span>
                                         @endforeach
                                     </p>
                                 </div>
@@ -198,7 +198,7 @@
                                         veil.
                                         <br>
                                         @foreach ($mushroom->veil->veil_color as $ga)
-                                            <span class="badge text-bg-primary">
+                                            <span class="badge text-bg-success">
                                                 {{$available_colors[$ga] }}
                                             </span>
                                         @endforeach
@@ -215,7 +215,7 @@
                                         @if($mushroom->ring->has_ring)
                                             Ring type:
                                             @foreach ($mushroom->ring->ring_type as $ga)
-                                                <span class="badge text-bg-primary">
+                                                <span class="badge text-bg-success">
                                                     {{ $ringType[$ga] }}
                                                 </span>
                                             @endforeach
@@ -223,7 +223,7 @@
                                             <br>
 
                                             @foreach ($mushroom->ring->ring_color as $ga)
-                                                <span class="badge text-bg-primary">
+                                                <span class="badge text-bg-success">
                                                     {{$available_colors[$ga] }}
                                                 </span>
 

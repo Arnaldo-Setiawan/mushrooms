@@ -79,7 +79,7 @@
         </div>
 
         <div class="col-12 col-md-auto d-flex gap-2">
-            <button class="btn btn-primary" type="submit">Apply filters</button>
+            <button class="btn" type="submit" style="background-color: #cea36f">Apply filters</button>
             <a class="btn btn-outline-secondary" href="{{ route('mushrooms.index') }}">Clear</a>
         </div>
     </div>

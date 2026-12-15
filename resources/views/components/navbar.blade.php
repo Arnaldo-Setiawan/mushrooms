@@ -9,9 +9,9 @@
         <li class="nav-item">
           <a class="nav-link active" aria-current="page" href="/mushrooms">Home</a>
         </li>
-        <li class="nav-item">
+        <!-- <li class="nav-item">
           <a class="nav-link" href="#">Search</a>
-        </li>
+        </li> -->
         <li class="nav-item">
           <a class="nav-link" href="{{ route('mushroomdle.index') }}">Mushroomdle</a>
         </li>

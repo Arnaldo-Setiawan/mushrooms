@@ -30,7 +30,7 @@
         .banner {
             padding: 22px 24px;
             border-radius: 9px;
-            background: #254f45;
+            background: #542c13;
             color: #fff;
         }
 
@@ -357,7 +357,7 @@
 
     <main class="game">
         <header class="banner">
-            <h1>🍄 MUSHROOMDLE</h1>
+            <h1>MUSHROOMDLE</h1>
             <p>Daily fungus. Guess the mystery mushroom</p>
         </header>
 

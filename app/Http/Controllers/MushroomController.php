@@ -67,9 +67,10 @@ class MushroomController extends Controller
 
     #return attributes
 
-    public function info($id)
+    public function info($slug)
     {
-        $mushroom = Mushroom::find($id);
+        $mushroom = Mushroom::all()->first(fn (Mushroom $m) => $m->slug === $slug);
+        abort_if($mushroom === null, 404);
         // $capshape=include('C:\xampp\htdocs\mushrooms\database\data\label_maps.php');
 
         $capshape = [

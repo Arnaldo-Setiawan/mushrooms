@@ -35,6 +35,11 @@ class Mushroom extends Model
         "enrichable" => 'boolean'
     ];
     
+    public function getSlugAttribute(): string
+    {
+        return \Illuminate\Support\Str::slug($this->name);
+    }
+
     public function cap()
     {
         return $this->hasOne(Cap::class);

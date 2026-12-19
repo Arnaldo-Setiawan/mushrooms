@@ -65,134 +65,73 @@ class MushroomController extends Controller
         return view('mushrooms.index', ['mushrooms' => $results]);
     }
 
-    #return attributes
+    #create
+    public function create()
+    {
+        include(app_path() . '\Helpers\commonlists.php');
+        return view(
+            'mushrooms.createform',
+            [
+                'capshape' => getcapShape(),
+                'capsurface' => getcapSurface(),
+                'available_colors' => getAvailableColors(),
+                'gillA' => getgillAttachment(),
+                'gillSpacing' => getgillSpacing(),
+                'stemRoot' => getstemRoot(),
+                'ringType' => getringType(),
+                'veilType' => getveilType(),
+                'habitats' => gethabitats(),
+                'seasons' => getSeasons(),
+                'edibilities' => getEdibility()
+            ]
+        );
+    }
+    public function processForm(Request $request)
+    {
+        dump($request);
+        include(app_path() . '\Helpers\commonlists.php');
+
+        $validateData = $request->validate([
+            'name' => ['required', 'string','alpha', 'max:100'],
+            'image_link' => ['required', 'string', 'max:200'],
+            'wikipedia_link' => ['required', 'string', 'max:200'],
+            'genus_name' => ['required', 'string','alpha', 'max:100'],
+            'specific_name' => ['required', 'string','alpha', 'max:100'],
+            'edibility' => ['required', Rule::in(['e', 'i', 'p'])],
+            'edibility_notes' => ['required', 'string', 'max:100'],
+            'has_bruises' => ['nullable', Rule::in(['0', '1'])],
+            'season' => ['required','array'],
+            'season.*' => [Rule::in(['s', 'u', 'a', 'w'])],
+            'habitat' => ['required','array'],
+            'habitat.*' => [Rule::in(['g', 'l', 'm', 'p', 'h', 'u', 'w', 'd'])],
+            'spore_print' => ['required','array'],
+            'spore_print.*' => [Rule::in(['n', 'b', 'g', 'r', 'p', 'u', 'e', 'w', 'y', 'l', 'o', 'k', 'f', '?'])],
+        ]);
+        dump($validateData);
+
+    }
 
     public function info($slug)
     {
-        $mushroom = Mushroom::all()->first(fn (Mushroom $m) => $m->slug === $slug);
+        $mushroom = Mushroom::all()->first(fn(Mushroom $m) => $m->slug === $slug);
         abort_if($mushroom === null, 404);
         // $capshape=include('C:\xampp\htdocs\mushrooms\database\data\label_maps.php');
-
-        $capshape = [
-            'b' => 'bell',
-            'c' => 'conical',
-            'x' => 'convex',
-            'f' => 'flat',
-            's' => 'sunken',
-            'p' => 'spherical',
-            'o' => 'others',
-            'd'=> 'depressed',
-            '?'=>'indeterminate',
-            'e'=>'elongated',
-            'r'=>'branching'
-
-        ];
-        $capsurface = [
-            'f'=>'none',
-            'i' => 'fibrous',
-            'g' => 'grooves',
-            'y' => 'scaly',
-            's' => "smooth",
-            'd' => 'dry',
-            'h' => "shiny",
-            'l' => "leathery",
-            'k' => 'silky',
-            't' => 'sticky',
-            'w' => 'wrinkled',
-            'e' => 'fleshy',
-            '?'=>'indeterminate'
-        ];
-        $available_colors = [
-            'n' => 'brown',
-            'b' => 'buff',
-            "g" => 'gray',
-            'r' => 'green',
-            'p' => 'pink',
-            'u' => 'purple',
-            'e' => 'red',
-            'w' => 'white',
-            'y' => 'yellow',
-            'l' => 'blue',
-            'o' => 'orange',
-            'k' => 'black',
-            'f'=>'none',
-            '?'=>'indeterminate'
-        ];
-        $gillAttachment=[
-            'a' => 'adnate',
-            'x'=>'adnexed',
-            'd'=>'decurrent',
-            'e'=> 'free',
-            's'=>'sinuate',
-            'p'=>'pores',
-            'f'=>'none',
-            '?'=>'unknown'
-        ];
-        $gillSpacing=[
-            'c'=>'close',
-            'd'=>'distant',
-            '?'=>'indeterminate',
-            'f'=>'No gills'
-        ];
-
-        $stemRoot=[
-            'b'=>'bulbous',
-            's'=>'swollen',
-            'c'=>'club',
-            'u'=>'cup',
-            'e'=>'equal',
-            'z'=>'rhizomorphs',
-            'r'=>'rooted',
-            '?'=>'indeterminate',
-            'f'=>'indeterminate'
-        ];
-        $ringType=[
-            'c'=>'cobwebby',
-            'e'=>'evanescent',
-            'r'=>'flaring',
-            'g'=>'grooved',
-            'l'=>'large',
-            'p'=>'pendant',
-            's'=>'sheathing',
-            'z'=>'zone',
-            'y'=>'scaly',
-            'm'=>'movable',
-            'n'=>'none',
-            '?'=>'unknown',
-            'f'=>'indeterminate'
-        ];
-        $veilType=[
-        'u'=>'universal',
-        'p'=>'partial',
-        '?'=>'indeterminate'
-        ];
-
-        $habitats=[
-            'g'=>'grasses',
-            'l'=>'leaves',
-            'm'=>'meadows',
-            'p'=>'paths',
-            'h'=>'heaths',
-            'u'=>'urban',
-            'w'=>'waste',
-            'd'=>'woods',
-            '?'=> 'indeterminate'
-        ];
+        include(app_path() . '\Helpers\commonlists.php');
 
         #load from cap
         return view(
             'mushrooms.info',
             [
                 'mushroom' => $mushroom,
-                'capshape' => $capshape,
-                'capsurface' => $capsurface,
-                'available_colors'=>$available_colors,
-                'gillA'=>$gillAttachment,
-                'gillSpacing'=>$gillSpacing,
-                'stemRoot'=>$stemRoot,
-                'ringType'=>$ringType,
-                'veilType'=>$veilType,
-                'habitats'=>$habitats
+                'capshape' => getcapShape(),
+                'capsurface' => getcapSurface(),
+                'available_colors' => getAvailableColors(),
+                'gillA' => getgillAttachment(),
+                'gillSpacing' => getgillSpacing(),
+                'stemRoot' => getstemRoot(),
+                'ringType' => getringType(),
+                'veilType' => getveilType(),
+                'habitats' => gethabitats()
             ]
         );
     }

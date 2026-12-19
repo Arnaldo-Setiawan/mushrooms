@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Cap;
 use App\Models\Mushroom;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
@@ -75,7 +76,7 @@ class MushroomController extends Controller
                 'capshape' => getcapShape(),
                 'capsurface' => getcapSurface(),
                 'available_colors' => getAvailableColors(),
-                'gillA' => getgillAttachment(),
+                'gillAttachment' => getgillAttachment(),
                 'gillSpacing' => getgillSpacing(),
                 'stemRoot' => getstemRoot(),
                 'ringType' => getringType(),
@@ -88,27 +89,117 @@ class MushroomController extends Controller
     }
     public function processForm(Request $request)
     {
-        dump($request);
+        // dump($request);
         include(app_path() . '\Helpers\commonlists.php');
 
         $validateData = $request->validate([
-            'name' => ['required', 'string','alpha', 'max:100'],
-            'image_link' => ['required', 'string', 'max:200'],
-            'wikipedia_link' => ['required', 'string', 'max:200'],
-            'genus_name' => ['required', 'string','alpha', 'max:100'],
-            'specific_name' => ['required', 'string','alpha', 'max:100'],
+            'name' => ['required', 'string', 'max:100'],
+            'image_link' => ['required', 'string', 'max:500'],
+            'wikipedia_link' => ['required', 'string', 'max:500'],
+            'genus_name' => ['required', 'string', 'alpha', 'max:100'],
+            'specific_name' => ['required', 'string', 'alpha', 'max:100'],
             'edibility' => ['required', Rule::in(['e', 'i', 'p'])],
             'edibility_notes' => ['required', 'string', 'max:100'],
             'has_bruises' => ['nullable', Rule::in(['0', '1'])],
-            'season' => ['required','array'],
+            'season' => ['required', 'array'],
             'season.*' => [Rule::in(['s', 'u', 'a', 'w'])],
-            'habitat' => ['required','array'],
+            'habitat' => ['required', 'array'],
             'habitat.*' => [Rule::in(['g', 'l', 'm', 'p', 'h', 'u', 'w', 'd'])],
-            'spore_print' => ['required','array'],
+            'spore_print' => ['required', 'array'],
             'spore_print.*' => [Rule::in(['n', 'b', 'g', 'r', 'p', 'u', 'e', 'w', 'y', 'l', 'o', 'k', 'f', '?'])],
-        ]);
-        dump($validateData);
+            'cap_size_min' => ['required', 'max:99', 'min:0'],
+            'cap_size_max' => ['required', 'max:99', 'min:0', 'gte:cap_size_min'],
+            'capshape' => ['required', 'array'],
+            'capshape.*' => [Rule::in(collect(getcapShape())->keys()->all())],
+            'capsurface' => ['required', 'array'],
+            'capsurface.*' => [Rule::in(collect(getcapSurface())->keys()->all())],
+            'cap_color' => ['required', 'array'],
+            'cap_color.*' => [Rule::in(collect(getAvailableColors())->keys()->all())],
+            'gill_attachment' => ['required', 'array'],
+            'gill_attachment.*' => [Rule::in(collect(getgillAttachment())->keys()->all())],
+            'gill_spacing' => ['required', 'array'],
+            'gill_spacing.*' => ['required', Rule::in(collect(getgillSpacing())->keys()->all())],
+            'gill_color' => ['required', 'array'],
+            'gill_color.*' => [Rule::in(collect(getAvailableColors())->keys()->all())],
+            'has_ring' => ['nullable', Rule::in(['0', '1'])],
+            'ring_type' => ['required','array'],
+            'ring_type.*' => [Rule::in(collect(getringType())->keys()->all())],
+            'ring_color' => ['required','array'],
+            'ring_color.*' => [Rule::in(collect(getAvailableColors())->keys()->all())],
+            'stem_height_min' => ['required', 'max:99', 'min:0'],
+            'stem_height_max' => ['required', 'max:99', 'min:0', 'gte:stem_height_min'],
+            'stem_width_min' => ['required', 'max:99', 'min:0'],
+            'stem_width_max' => ['required', 'max:99', 'min:0', 'gte:stem_width_min'],
+            'stem_root' => ['required','array'],
+            'stem_root.*' => [Rule::in(collect(getstemRoot())->keys()->all())],
+            'stem_surface' => ['required','array'],
+            'stem_surface.*' => [Rule::in(collect(getcapSurface())->keys()->all())],
+            'stem_color' => ['required','array'],
+            'stem_color.*' => [Rule::in(collect(getAvailableColors())->keys()->all())],
+            'veil_type' => ['required', Rule::in(collect(getveilType())->keys()->all())],
+            'veil_color' => ['required','array'],
+            'veil_color.*' => [Rule::in(collect(getAvailableColors())->keys()->all())],
 
+        ]);
+        $mushroom = Mushroom::create([
+            "name" => $validateData['name'],
+            "image_link" => $validateData['image_link'],
+            "wikipedia_link" => $validateData['wikipedia_link'],
+            "genus_name" => $validateData['genus_name'],
+            "specific_name" => $validateData['specific_name'],
+            "book_name" => $validateData['genus_name'] . " " . $validateData['specific_name'],
+            "edibility" => $validateData['edibility'],
+            "edibility_notes" => $validateData['edibility_notes'],
+            "poisonous" => $validateData['edibility'],
+            "has_bruises" => $validateData['has_bruises'],
+            "spore_print" => $validateData['spore_print'],
+            "habitat" => $validateData['habitat'],
+            "season" => $validateData['season'],
+            "enrichable" => 0
+        ]);
+
+        $cap = $mushroom->cap()->create([
+            "cap_size" => [$validateData['cap_size_min'], $validateData['cap_size_max']],
+            'cap_shape' => $validateData['capshape'],
+            'cap_suriace' => $validateData['capsurface'],
+            'cap_color' => $validateData['cap_color'],
+            'name' => $validateData['name'],
+        ]);
+        $gill = $mushroom->gill()->create([
+            'name' => $validateData['name'],
+            "gill_attachment"=> $validateData['gill_attachment'],
+            "gill_spacing"=> $validateData['gill_spacing'],
+            "gill_color"=> $validateData['gill_color']
+        ]);
+        $ring = $mushroom->ring()->create([
+            'name' => $validateData['name'],
+            "has_ring"=> $validateData['has_ring'],
+            "ring_type"=> $validateData['ring_type'],
+            "ring_color"=> $validateData['ring_color']
+        ]);
+        $stem = $mushroom->stem()->create([
+            'name' => $validateData['name'],
+            "stem_height"=> [$validateData['stem_height_min'], $validateData['stem_height_max']],
+            "stem_width"=> [$validateData['stem_width_min'], $validateData['stem_width_max']],
+            "stem_surface"=> $validateData['stem_surface'],
+            "stem_root"=> $validateData['stem_root'],
+            "stem_color"=> $validateData['stem_color']
+        ]);
+        $veil = $mushroom->veil()->create([
+            'name' => $validateData['name'],
+            "veil_type"=> $validateData['veil_type'],
+            "veil_color"=> $validateData['veil_color'],
+        ]);
+
+        // $mushroom->cap()->save($cap);
+        $cap->save();
+        $gill->save();
+        $ring->save();
+        $stem->save();
+        $veil->save();
+        $mushroom->save();
+        return redirect(route('mushrooms.info', $mushroom->slug));
+        //add alarm later
     }
 
     public function info($slug)

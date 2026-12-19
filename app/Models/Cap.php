@@ -10,6 +10,7 @@ class Cap extends Model
     //
     protected $fillable = [
         "mushroom_id",
+        'name',
         "cap_size",
         'cap_shape',
         'cap_suriace',
@@ -24,7 +25,7 @@ class Cap extends Model
     ];
 
     public function mushroom(){
-        return $this->BelongsTo(Mushroom::class);
+        return $this->BelongsTo(Mushroom::class,'mushroom_id');
     }
 
     

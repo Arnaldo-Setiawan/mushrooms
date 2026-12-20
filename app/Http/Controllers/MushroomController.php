@@ -75,7 +75,7 @@ class MushroomController extends Controller
     #create
     public function create()
     {
-        include(app_path() . '\Helpers\commonlists.php');
+        include_once app_path('Helpers/commonlists.php');
         return view(
             'mushrooms.createform',
             [
@@ -95,7 +95,7 @@ class MushroomController extends Controller
     }
     public function edit(Mushroom $mushroom)
     {
-        include(app_path() . '\Helpers\commonlists.php');
+        include_once app_path('Helpers/commonlists.php');
 
         // $mushroom = Mushroom::where('slug', $slug)->firstOrFail();
         return view('mushrooms.edit', [
@@ -169,7 +169,7 @@ class MushroomController extends Controller
     public function store(Request $request)
     {
         // dump($request);
-        include(app_path() . '\Helpers\commonlists.php');
+        include_once app_path('Helpers/commonlists.php');
 
         $validateData = $this->validate($request);
         $mushroom = Mushroom::create([
@@ -235,7 +235,7 @@ class MushroomController extends Controller
     public function update(Request $request, Mushroom $mushroom)
     {
         // dump($request);
-        include(app_path() . '\Helpers\commonlists.php');
+        include_once app_path('Helpers/commonlists.php');
 
         $validateData = $this->validate($request);
         // Mushroom::where('id', $Mushroom->id)->update($validateData);
@@ -309,7 +309,7 @@ class MushroomController extends Controller
         abort_if($mushroom === null, 404);
         // $capshape=include('C:\xampp\htdocs\mushrooms\database\data\label_maps.php');
         // include(app_path() . '\Helpers\commonlists.php');
-        include app_path('Helpers/commonlists.php');
+        include_once app_path('Helpers/commonlists.php');
 
         #load from cap
         return view(

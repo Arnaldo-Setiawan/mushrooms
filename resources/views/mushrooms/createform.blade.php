@@ -13,7 +13,7 @@
     @endif
 
 
-    <form action="{{url('/processForm')}}" method="POST" class="mx-5 my-3">
+    <form action="{{url('/mushrooms/store')}}" method="POST" class="mx-5 my-3">
         @csrf
         <h2>Create New Mushroom</h2>
         <h4>General details</h4>

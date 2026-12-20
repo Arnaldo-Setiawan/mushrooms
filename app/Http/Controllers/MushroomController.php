@@ -9,18 +9,19 @@ use App\Models\Ring;
 use App\Models\Stem;
 use App\Models\Veil;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Illuminate\View\View;
 
 class MushroomController extends Controller
 {
-    //
-    public function index()
+    public function index(): View
     {
-        $mushrooms = Mushroom::all();
-        return view('mushrooms.index', ['mushrooms' => $mushrooms]);
+        return view('mushrooms.index', ['mushrooms' => Mushroom::all()]);
     }
-    public function search(Request $request)
+
+    public function search(Request $request): View
     {
         $filters = $request->validate([
             'searchName' => ['nullable', 'string', 'max:100'],
@@ -34,8 +35,8 @@ class MushroomController extends Controller
         $mushrooms = Mushroom::query()
             ->when($filters['searchName'] ?? null, function (Builder $query, string $searchName) {
                 $query->where(function (Builder $query) use ($searchName) {
-                    $query->where('name', 'like', '%' . $searchName . '%')
-                        ->orWhere('genus_name', 'like', '%' . $searchName . '%');
+                    $query->where('name', 'like', '%'.$searchName.'%')
+                        ->orWhere('genus_name', 'like', '%'.$searchName.'%');
                 });
             })
             ->when($filters['searchEdible'] ?? null, function (Builder $query, string $edibility) {
@@ -61,12 +62,13 @@ class MushroomController extends Controller
         return view('mushrooms.index', ['mushrooms' => $mushrooms]);
     }
 
-    public function filter(Request $request)
+    public function filter(Request $request): View
     {
         $search = $request->input('search');
-        print ($request->getContent());
-        $results = Mushroom::where('name', 'like', '%' . $search . '%')->
-            orWhere('book_name', 'like', '%' . $search . '%')->get();
+        $results = Mushroom::where('name', 'like', '%'.$search.'%')
+            ->orWhere('book_name', 'like', '%'.$search.'%')
+            ->get();
+
         return view('mushrooms.index', ['mushrooms' => $results]);
     }
 
@@ -164,7 +166,7 @@ class MushroomController extends Controller
         ]);
         return $validateData;
     }
-    public function processForm(Request $request)
+    public function store(Request $request)
     {
         // dump($request);
         include(app_path() . '\Helpers\commonlists.php');
@@ -227,7 +229,7 @@ class MushroomController extends Controller
         $stem->save();
         $veil->save();
         $mushroom->save();
-        return redirect(route('mushrooms.info', $mushroom->slug));
+        return redirect()->route('mushrooms.info', $mushroom->slug)->with('success', 'Mushroom created successfully.');
         // add alarm later
     }
     public function update(Request $request, Mushroom $mushroom)

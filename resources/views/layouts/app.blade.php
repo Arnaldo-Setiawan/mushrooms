@@ -8,9 +8,21 @@
     @vite(['resources/sass/app.scss', 'resources/js/app.js'])
 </head>
 
-@include('components.navbar')
 <body>
-@yield('content')
+    @include('components.navbar')
+    @if (session('success'))
+        <div class="alert alert-success alert-dismissible fade show m-3" role="alert">
+            {{ session('success') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    @endif
+    @if (session('status'))
+        <div class="alert alert-info alert-dismissible fade show m-3" role="status">
+            {{ session('status') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    @endif
+    @yield('content')
 </body>
 
 </html>

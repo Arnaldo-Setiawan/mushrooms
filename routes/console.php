@@ -29,3 +29,10 @@ Artisan::command('app:seed-if-empty', function () {
 
     $this->call('db:seed', ['--force' => true]);
 })->purpose('Seed the mushroom data, but only on an empty database (safe to run on every deploy)');
+
+Artisan::command('app:deploy', function () {
+    $this->call('migrate', ['--force' => true]);
+    $this->call('app:seed-if-empty');
+    $this->call('db:seed', ['--class' => 'DefaultAccountsSeeder', '--force' => true]);
+    $this->info('Deploy tasks finished.');
+})->purpose('Run on every deploy: migrate, load mushroom data if empty, ensure the default accounts exist');

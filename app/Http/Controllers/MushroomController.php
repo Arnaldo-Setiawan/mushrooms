@@ -308,7 +308,8 @@ class MushroomController extends Controller
         $mushroom = Mushroom::all()->first(fn(Mushroom $m) => $m->slug === $slug);
         abort_if($mushroom === null, 404);
         // $capshape=include('C:\xampp\htdocs\mushrooms\database\data\label_maps.php');
-        include(app_path() . '\Helpers\commonlists.php');
+        // include(app_path() . '\Helpers\commonlists.php');
+        include app_path('Helpers/commonlists.php');
 
         #load from cap
         return view(

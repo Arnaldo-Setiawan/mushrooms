@@ -25,7 +25,8 @@ class DatabaseSeeder extends Seeder
                 GillSeeder::class,
                 StemSeeder::class,
                 VeilSeeder::class,
-                RingSeeder::class
+                RingSeeder::class,
+                DefaultAccountsSeeder::class,
             ]);
         } finally {
             Schema::enableForeignKeyConstraints();

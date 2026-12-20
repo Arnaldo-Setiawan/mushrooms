@@ -1,7 +1,7 @@
 {
   "$schema": "https://railway.com/railway.schema.json",
   "deploy": {
-    "preDeployCommand": ["php artisan migrate --force && php artisan app:seed-if-empty"],
+    "preDeployCommand": ["php artisan migrate --force && php artisan app:seed-if-empty && php artisan db:seed --class=DefaultAccountsSeeder --force"],
     "healthcheckPath": "/up",
     "restartPolicyType": "ON_FAILURE",
     "restartPolicyMaxRetries": 5

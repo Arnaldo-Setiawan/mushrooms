@@ -89,7 +89,7 @@ class MushroomController extends Controller
     }
     public function processForm(Request $request)
     {
-        // dump($request);
+        dump($request);
         include(app_path() . '\Helpers\commonlists.php');
 
         $validateData = $request->validate([
@@ -199,7 +199,7 @@ class MushroomController extends Controller
         $veil->save();
         $mushroom->save();
         return redirect(route('mushrooms.info', $mushroom->slug));
-        //add alarm later
+        // add alarm later
     }
 
     public function info($slug)

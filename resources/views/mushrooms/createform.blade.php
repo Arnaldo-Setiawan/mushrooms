@@ -19,7 +19,7 @@
         <h4>General details</h4>
         <div class="row">
             <div class="mb-3 form-group col">
-                <label for="name" class="form-label">Colloquial Name of mushroom</label>
+                <label for="name" class="form-label"><h5>Common name of mushroom</h5></label>
                 <input type="text" class="form-control @error('name') is-invalid @enderror" id="name" name="name"
                     aria-describedby="name" value="{{old('name')}}">
                 @error('name')
@@ -28,7 +28,7 @@
 
             </div>
             <div class="mb-3 col">
-                <label for="image_link" class="form-label">Add image link</label>
+                <label for="image_link" class="form-label"><h5>Add image link</h5></label>
                 <input type="text" class="form-control  @error('image_link') is-invalid @enderror" id="image_link"
                     value="{{old('image_link')}}" name="image_link" aria-describedby="image_link">
                 @error('image_link')
@@ -36,7 +36,7 @@
                 @enderror
             </div>
             <div class="mb-3 col">
-                <label for="wikipedia_link" class="form-label">Add wikipedia_link</label>
+                <label for="wikipedia_link" class="form-label"><h5>Add wikipedia_link</h5></label>
                 <input type="text" class="form-control @error('wikipedia_link') is-invalid @enderror" id="wikipedia_link"
                     value="{{old('wikipedia_link')}}" name="wikipedia_link" aria-describedby="wikipedia_link">
                 @error('wikipedia_link')
@@ -47,7 +47,7 @@
 
         <div class="row">
             <div class="mb-3 col">
-                <label for="genus_name" class="form-label">genus_name</label>
+                <label for="genus_name" class="form-label"><h5>Genus Name</h5></label>
                 <input type="text" class="form-control @error('genus_name') is-invalid @enderror" id="genus_name"
                     value="{{old('genus_name')}}" name="genus_name" aria-describedby="genus_name">
                 @error('genus_name')
@@ -55,7 +55,7 @@
                 @enderror
             </div>
             <div class="mb-3 col">
-                <label for="specific_name" class="form-label">specific_name</label>
+                <label for="specific_name" class="form-label"><h5>Specific Name</h5></label>
                 <input type="text" class="form-control @error('specific_name') is-invalid @enderror" id="specific_name"
                     value="{{old('genus_name')}}" name="specific_name" aria-describedby="specific_name">
                 @error('specific_name')
@@ -65,8 +65,7 @@
         </div>
 
         <div class="form-group">
-            <label class="d-flex justify-content-center align-items-center">edibility</label>
-            <br>
+            <label class="d-flex justify-content-center align-items-center"><h5>Edibility</h5></label>
             <div class="d-flex justify-content-center align-items-center">
                 @foreach ($edibilities as $eKey => $eVal)
                     <div class="form-check form-check-inline">
@@ -81,7 +80,7 @@
             </div>
         </div>
         <div class="form-group">
-            <label for="edibility_notes">edibility_notes</label>
+            <label for="edibility_notes"><h5>Notes on edibility</h5></label>
             <textarea class="form-control @error('edibility_notes') is-invalid @enderror" id="edibility_notes" rows="3"
                 name="edibility_notes">{{old('edibility_notes')}}</textarea>
         </div>
@@ -92,20 +91,20 @@
                 <input class="form-check-input @error('has_bruises') is-invalid @enderror" type="checkbox" id="has_bruises"
                     value="1" name="has_bruises" {{old('has_bruises') == '1' ? 'checked' : ''}}>
                 <label class="form-check-label" for="has_bruises">
-                    has_bruises
+                    <h5>This mushroom has bruises</h5>
                 </label>
             </div>
         </div>
         <div class="row">
-            <div class="mb-3 col">
-                <p>Spore Print Color</p>
+            <div class="mb-3 col rounded-2 border p-3">
+                <h5>Spore Print Color</h5>
 
                 <div class="row">
                     @foreach ($available_colors as $key => $val)
                         <div class="col-md-4">
                             <div class="form-check">
                                 <input class="form-check-input" type="checkbox" id="spore_print" name="spore_print[]"
-                                    value={{$key}}>
+                                    value={{$key}} @checked(in_array($key,old('spore_print',[])))>
                                 <label class="form-check-label">{{ucfirst($val)}}</label><br>
                             </div>
                         </div>
@@ -115,11 +114,12 @@
                     @enderror
                 </div>
             </div>
-            <div class="col">
-                <p>Seasons</p>
+            <div class="mb-3 col rounded-2 border p-3">
+                <h5>Seasons</h5>
                 @foreach ($seasons as $key => $val)
                     <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="season" name="season[]" value={{$key}}>
+                        <input class="form-check-input" type="checkbox" id="season" name="season[]"
+                        value={{$key}} @checked(in_array($key,old('season',[])))>
                         <label class="form-check-label">{{ucfirst($val)}}</label><br>
                     </div>
                 @endforeach
@@ -127,14 +127,15 @@
                     <div class="text-danger">{{ $message }}</div>
                 @enderror
             </div>
-            <div class="mb-3 col">
+            <div class="mb-3 col rounded-2 border p-3">
 
-                <p>Habitats</p>
+                <h5>Habitats</h5>
                 <div class="row">
                     @foreach ($habitats as $key => $val)
                         <div class="col-md-4">
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" id="habitat" name="habitat[]" value={{$key}}>
+                                <input class="form-check-input" type="checkbox" id="habitat" name="habitat[]"
+                                value={{$key}} @checked(in_array($key,old('habitat',[])))>
                                 <label class="form-check-label" for="grasses">{{ucfirst($val)}}</label>
                             </div>
                         </div>
@@ -155,11 +156,12 @@
             <div class="row gx-3 justify-content-center">
 
                 <div class="col-lg-3 col-md-6 rounded-2 border p-3">
-                    cap_size
+                    <h5>Cap Size (diameter in cm)</h5>
                     <div class="mb-3">
                         <label for="cap_size_min" class="form-label">Set minimum</label>
                         <input type="number" class="form-control" id="cap_size_min" aria-describedby="emailHelp"
                             name="cap_size_min" min="0" max="99" step="0.01" value="{{old('cap_size_min')}}">
+                                <!-- <span id="passwordHelpInline" class="form-text">Must be 8-20 characters long.</span> -->
                     </div>
                     <div class="mb-3">
                         <label for="cap_size_max" class="form-label">Set maximum</label>
@@ -169,13 +171,13 @@
                 </div>
 
                 <div class="col-lg-3 col-md-6 rounded-2 border p-3">
-                    <p>cap shape</p>
+                    <h5>Cap Shape</h5>
                     <div class="row">
                         @foreach ($capshape as $key => $val)
                             <div class="col-md-6">
                                 <div class="form-check">
                                     <input class="form-check-input" type="checkbox" id="capshape" name="capshape[]"
-                                        value={{$key}}>
+                                        value={{$key}} @checked(in_array($key,old('capshape',[])))>
                                     <label class="form-check-label">{{ucfirst($val)}}</label>
                                 </div>
                             </div>
@@ -187,13 +189,13 @@
                 </div>
 
                 <div class="col-lg-3 col-md-6 rounded-2 border p-3">
-                    cap_suriace
+                    <h5>Cap Surface/Texture</h5>
                     <div class="row">
                         @foreach ($capsurface as $key => $val)
                             <div class="col-md-6">
                                 <div class="form-check">
                                     <input type="checkbox" class="form-check-input" id="capsurface" name="capsurface[]"
-                                        value={{$key}}>
+                                        value={{$key}} @checked(in_array($key,old('capsurface',[])))>
                                     <label class="form-check-label">{{ucfirst($val)}}</label><br>
                                 </div>
                             </div>
@@ -206,13 +208,13 @@
                 </div>
 
                 <div class="col-lg-3 col-md-6 rounded-2 border p-3">
-                    cap_color
+                    <h5>Cap Color</h5>
                     <div class="row">
                         @foreach ($available_colors as $key => $val)
                             <div class="col-md-6">
                                 <div class="form-check">
                                     <input type="checkbox" class="form-check-input" id="cap_color" name="cap_color[]"
-                                        value={{$key}}>
+                                        value={{$key}} @checked(in_array($key,old('cap_color',[])))>
                                     <label class="form-check-label">{{ucfirst($val)}}</label><br>
                                 </div>
                             </div>
@@ -230,12 +232,13 @@
         <div class="container">
             <div class="row gx-3">
                 <div class="col-lg-4 col-md-12 rounded-2 border p-3">
-                    gill_attachment
+                    <h5>Gill Attachment Type</h5>
                     <div class="row">
                         @foreach ($gillAttachment as $key => $val)
                             <div class="col-md-6">
                                 <div class="form-check">
-                                    <input type="checkbox" class="form-check-input" id="gill_attachment" name="gill_attachment[]" value={{$key}}>
+                                    <input type="checkbox" class="form-check-input" id="gill_attachment"
+                                    name="gill_attachment[]" value={{$key}} @checked(in_array($key,old('gill_attachment',[])))>
                                     <label>{{ucfirst($val)}}</label><br>
                                 </div>
                             </div>
@@ -247,7 +250,7 @@
                 </div>
 
                 <div class="col-lg-4 col-md-6 rounded-2 border p-3">
-                    gill_spacing
+                    <h5>Gill Spacing</h5>
                     <div class="row">
                         @foreach ($gillSpacing as $eKey => $eVal)
                             <div class="col-md-6">
@@ -266,12 +269,13 @@
                 </div>
 
                 <div class="col-lg-4 col-md-6 rounded-2 border p-3">
-                    gill_color
+                    <h5>Gill Color</h5>
                     <div class="row">
                         @foreach ($available_colors as $key => $val)
                             <div class="col-md-6">
                                 <div class="form-check">
-                                    <input type="checkbox" class="form-check-input" id="gill_color" name="gill_color[]" value={{$key}}>
+                                    <input type="checkbox" class="form-check-input" id="gill_color"
+                                    name="gill_color[]" value={{$key}} @checked(in_array($key,old('gill_color',[])))>
                                     <label>{{ucfirst($val)}}</label><br>
                                 </div>
                             </div>
@@ -289,25 +293,26 @@
         <div class="container">
             <div class="row gx-3 ">
 
-                <div class="col-lg-4 col-md-12">
-                    has_ring
+                <div class="col-lg-4 col-md-12 rounded-2 border p-3">
+                    <h5>Ring Presence</h5>
                     <div class="form-check form-group">
                         <input class="form-check-input" type="hidden" name="has_ring" value="0" />
                         <input class="form-check-input @error('has_ring') is-invalid @enderror" type="checkbox"
                             id="has_ring" value="1" name="has_ring" {{old('has_ring') == '1' ? 'checked' : ''}}>
                         <label class="form-check-label" for="has_ring">
-                            has_ring
+                            This mushroom has a ring
                         </label>
                     </div>
                 </div>
 
-                <div class="col-lg-4 col-md-6">
-                    ring_type
+                <div class="col-lg-4 col-md-6 rounded-2 border p-3">
+                    <h5>Ring Type</h5>
                     <div class="row">
                         @foreach ($ringType as $key => $val)
                             <div class="col-md-6">
                                 <div class="form-check">
-                                    <input type="checkbox" class="form-check-input" id="ring_type" name="ring_type[]" value={{$key}}>
+                                    <input type="checkbox" class="form-check-input" id="ring_type"
+                                     name="ring_type[]" value={{$key}} @checked(in_array($key,old('ring_type',[])))>
                                     <label>{{ucfirst($val)}}</label><br>
                                 </div>
                             </div>
@@ -319,13 +324,14 @@
                     </div>
                 </div>
 
-                <div class="col-lg-4 col-md-6">
-                    ring_color
+                <div class="col-lg-4 col-md-6 rounded-2 border p-3">
+                    <h5>Ring Color</h5>
                     <div class="row">
                         @foreach ($available_colors as $key => $val)
                             <div class="col-md-6">
                                 <div class="form-check">
-                                    <input type="checkbox" class="form-check-input" id="ring_color" name="ring_color[]" value={{$key}}>
+                                    <input type="checkbox" class="form-check-input" id="ring_color"
+                                    name="ring_color[]" value={{$key}} @checked(in_array($key,old('ring_color',[])))>
                                     <label>{{ucfirst($val)}}</label><br>
                                 </div>
                             </div>
@@ -346,30 +352,30 @@
             <div class="row gx-1 ">
 
                 <div class="col-md-6 rounded-2 border p-3 rounded-2">
-                    stem_height
+                    <h5>Stem Height (in cm)</h5>
                     <div class="mb-3">
                         <label for="stem_height_min" class="form-label">Set minimum</label>
                         <input type="number" class="form-control" id="stem_height" aria-describedby="stem_height"
-                            name="stem_height_min" min="0" max="99" step="0.01">
+                            name="stem_height_min" min="0" max="99" step="0.01" value={{old('stem_height_min')}}>
                     </div>
                     <div class="mb-3">
                         <label for="stem_height_max" class="form-label">Set maximum</label>
                         <input type="number" class="form-control" id="stem_height" aria-describedby="stem_height"
-                            name="stem_height_max" min="0" max="99" step="0.01">
+                            name="stem_height_max" min="0" max="99" step="0.01" value={{old('stem_height_max')}}>
                     </div>
                 </div>
 
                 <div class="col-md-6 rounded-2 border p-3 rounded-2 ">
-                    stem_width
+                    <h5>Stem Width (in mm)</h5>
                     <div class="mb-3">
                         <label for="stem_width_min" class="form-label">Set minimum</label>
                         <input type="number" class="form-control" id="stem_width" aria-describedby="stem_width"
-                            name="stem_width_min" min="0" max="99" step="0.01">
+                            name="stem_width_min" min="0" max="99" step="0.01" value={{old('stem_width_min')}}>
                     </div>
                     <div class="mb-3">
                         <label for="stem_width_max" class="form-label">Set maximum</label>
                         <input type="number" class="form-control" id="stem_height" aria-describedby="stem_height"
-                            name="stem_width_max" min="0" max="99" step="0.01">
+                            name="stem_width_max" min="0" max="99" step="0.01" value={{old('stem_width_maxs')}}>
                     </div>
                 </div>
 
@@ -379,13 +385,14 @@
             <div class="row gx-1 ">
 
                 <div class="col-lg-4 col-md-12 border p-3 rounded-2">
-                    stem_root
+                    <h5>Stem Root</h5>
                     <div class="row">
                         @foreach ($stemRoot as $key => $val)
 
                             <div class="col-md-6">
                                 <div class="form-check">
-                                    <input type="checkbox" class="form-check-input" id="ring_color" name="stem_root[]" value={{$key}}>
+                                    <input type="checkbox" class="form-check-input" id="stem_root"
+                                     name="stem_root[]" value={{$key}} @checked(in_array($key,old('stem_root',[])))>
                                     <label>{{ucfirst($val)}}</label>
                                 </div>
                             </div>
@@ -397,12 +404,13 @@
                 </div>
 
                 <div class="col-lg-4 col-md-6 border p-3 rounded-2">
-                    stem_surface
+                    <h5>Stem Surface/Texture</h5>
                     <div class="row">
                         @foreach ($capsurface as $key => $val)
                             <div class="col-md-6">
                                 <div class="form-check">
-                                    <input type="checkbox" class="form-check-input" id="stem_surface" name="stem_surface[]" value={{$key}}>
+                                    <input type="checkbox" class="form-check-input" id="stem_surface"
+                                     name="stem_surface[]" value={{$key}} @checked(in_array($key,old('stem_surface',[])))>
                                     <label>{{ucfirst($val)}}</label>
                                 </div>
                             </div>
@@ -415,13 +423,14 @@
                 </div>
 
                 <div class="col-lg-4 col-md-6 border p-3 rounded-2">
-                    stem_color
+                    <h5>Stem Color</h5>
                     <div class="row">
                         @foreach ($available_colors as $key => $val)
                             <div class="col-md-6">
                                 <div class="form-check">
-                                    <input type="checkbox" id="stem_color" class="form-check-input" name="stem_color[]" value={{$key}}>
-                                    <label>{{ucfirst($val)}}</label><br>
+                                    <input type="checkbox" id="stem_color" class="form-check-input"
+                                    name="stem_color[]" value={{$key}} @checked(in_array($key,old('stem_color',[])))>
+                                    <label>{{ucfirst($val)}}</label>
                                 </div>
                             </div>
                         @endforeach
@@ -439,8 +448,8 @@
         <div class="container">
             <div class="row gx-1 ">
 
-                <div class="col-md-6">
-                    veil_type
+                <div class="col-md-6 rounded-2 border p-3">
+                    <h5>Veil Type</h5>
                     <div class="row">
                             @foreach ($veilType as $eKey => $eVal)
                             <div class="col-md-6">
@@ -457,13 +466,14 @@
                             @enderror
                     </div>
                 </div>
-                <div class="col-md-6">
-                    veil_color
+                <div class="col-md-6 rounded-2 border p-3">
+                    <h5>Veil Color</h5>
                     <div class="row">
                         @foreach ($available_colors as $key => $val)
                             <div class="col-md-6">
                                 <div class="form-check">
-                                    <input type="checkbox" class="form-check-input" id="veil_color" name="veil_color[]" value={{$key}}>
+                                    <input type="checkbox" class="form-check-input" id="veil_color"
+                                    name="veil_color[]" value={{$key}} @checked(in_array($key,old('veil_color',[])))>
                                     <label>{{ucfirst($val)}}</label><br>
                                 </div>
                             </div>

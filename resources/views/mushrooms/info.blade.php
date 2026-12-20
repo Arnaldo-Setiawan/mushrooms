@@ -69,7 +69,7 @@
                         </p>
                         <a class="btn btn-primary" href={{ $mushroom->wikipedia_link }}>More information</a>
                         @auth
-                            @if (auth()->user()->role === 'admin')
+                            @if (auth()->user()->isAdmin())
                                 <div class="mt-3 d-flex gap-2">
                                     <a href="{{ route('mushrooms.edit', $mushroom) }}" class="btn btn-warning">Edit</a>
                                     <form method="POST" action="{{ route('mushrooms.destroy', $mushroom) }}"
@@ -163,7 +163,6 @@
                                         <p class="card-text">
                                             @if ($mushroom->stem->stem_height == '[?]')
                                                 Stem does not have a determinate height.
-
                                             @elseif(count($mushroom->stem->stem_height) == 1)
                                                 Height averages around {{ $mushroom->stem->stem_height[0] }}mm.
                                             @else
@@ -172,8 +171,8 @@
                                             @endif
                                         </p>
                                         <p class="card-text">
-                                            @if ($mushroom->stem->stem_width == '[?]' || $mushroom->stem->stem_width == NULL)
-                                                Stem does not have a determinate width.
+                                            @if (empty($mushroom->stem->stem_width))
+                                                Stem does not have a determinate Width.
                                             @elseif(count($mushroom->stem->stem_width) == 1)
                                                 Width averages around {{ $mushroom->stem->stem_width[0] }}mm.
                                             @else

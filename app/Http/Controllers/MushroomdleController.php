@@ -3,9 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Models\Mushroom;
+use App\Models\MushroomdleGame;
+use App\Services\MushroomdleStats;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class MushroomdleController extends Controller
@@ -85,6 +88,16 @@ class MushroomdleController extends Controller
             'guesses' => $guessRows,
             'guessCount' => $guessRows->count(),
             'isSolved' => $guessRows->contains(fn (array $row) => $row['mushroom']->id === $target->id),
+            'savesProgress' => $request->user() !== null,
+            'streak' => $request->user() ? app(MushroomdleStats::class)->currentStreakForUser($request->user()) : null,
+        ]);
+    }
+
+    public function stats(Request $request, MushroomdleStats $stats): View
+    {
+        return view('mushroomdle.stats', [
+            'stats' => $stats->forUser($request->user()),
+            'distributionCap' => MushroomdleStats::DISTRIBUTION_CAP,
         ]);
     }
 
@@ -121,7 +134,7 @@ class MushroomdleController extends Controller
         }
 
         $game['guesses'][] = $guess->id;
-        $request->session()->put($this->sessionKey($mode), $game);
+        $this->saveState($request, $mode, $game);
 
         return redirect()->route('mushroomdle.index', ['mode' => $mode]);
     }
@@ -130,8 +143,7 @@ class MushroomdleController extends Controller
     {
         $request->validate(['mode' => ['required', 'in:infinite']]);
 
-        $key = $this->sessionKey('infinite');
-        $previousGame = $request->session()->get($key, []);
+        $previousGame = $this->loadState($request, 'infinite');
         $previousTarget = $previousGame['target_id'] ?? null;
         $query = Mushroom::query();
 
@@ -143,18 +155,17 @@ class MushroomdleController extends Controller
 
         abort_if($targetId === null, 503, 'No mushrooms are available to play Mushroomdle.');
 
-        $request->session()->put($key, [
+        $this->saveState($request, 'infinite', [
             'target_id' => $targetId,
             'guesses' => [],
-        ]);
+        ], fresh: true);
 
         return redirect()->route('mushroomdle.index', ['mode' => 'infinite']);
     }
 
     private function gameState(Request $request, string $mode, Collection $mushrooms): array
     {
-        $key = $this->sessionKey($mode);
-        $state = $request->session()->get($key);
+        $state = $this->loadState($request, $mode);
 
         if ($mode === 'daily') {
             $targetId = $mushrooms[(now()->dayOfYear - 1) % $mushrooms->count()]->id;
@@ -167,7 +178,7 @@ class MushroomdleController extends Controller
 
         if (! is_array($state) || ($state['target_id'] ?? null) !== $targetId) {
             $state = ['target_id' => $targetId, 'guesses' => []];
-            $request->session()->put($key, $state);
+            $this->saveState($request, $mode, $state, fresh: true);
         }
 
         $state['guesses'] = array_values(array_map('intval', $state['guesses'] ?? []));
@@ -175,11 +186,70 @@ class MushroomdleController extends Controller
         return $state;
     }
 
+    /**
+     * Logged-in users keep their games in the database so progress survives
+     * logging out or switching devices. Guests only keep it in their session.
+     */
+    private function loadState(Request $request, string $mode): ?array
+    {
+        if ($user = $request->user()) {
+            $game = $this->currentGame($user->id, $mode);
+
+            return $game ? ['target_id' => $game->target_id, 'guesses' => $game->guesses ?? []] : null;
+        }
+
+        return $request->session()->get($this->sessionKey($mode));
+    }
+
+    /**
+     * $fresh starts a new game. Daily games are one row per day; every infinite
+     * game gets its own row so finished ones stay in the player's history.
+     */
+    private function saveState(Request $request, string $mode, array $state, bool $fresh = false): void
+    {
+        $state = [
+            'target_id' => (int) $state['target_id'],
+            'guesses' => array_values(array_map('intval', $state['guesses'] ?? [])),
+        ];
+
+        $user = $request->user();
+
+        if (! $user) {
+            $request->session()->put($this->sessionKey($mode), $state);
+
+            return;
+        }
+
+        $game = $fresh && $mode === 'infinite' ? null : $this->currentGame($user->id, $mode);
+        $game ??= new MushroomdleGame([
+            'user_id' => $user->id,
+            'mode' => $mode,
+            'game_key' => $mode === 'daily' ? $this->dailyKey() : 'infinite.'.Str::uuid(),
+        ]);
+
+        $solved = in_array($state['target_id'], $state['guesses'], true);
+        $game->fill($state);
+        $game->solved_at = $solved ? ($game->solved_at ?? now()) : null;
+        $game->save();
+    }
+
+    private function currentGame(int $userId, string $mode): ?MushroomdleGame
+    {
+        $query = MushroomdleGame::query()->where('user_id', $userId);
+
+        return $mode === 'daily'
+            ? $query->where('game_key', $this->dailyKey())->first()
+            : $query->where('mode', 'infinite')->latest('id')->first();
+    }
+
+    private function dailyKey(): string
+    {
+        return 'daily.'.now()->toDateString();
+    }
+
     private function sessionKey(string $mode): string
     {
-        return $mode === 'daily'
-            ? 'mushroomdle.daily.'.now()->toDateString()
-            : 'mushroomdle.infinite';
+        return 'mushroomdle.'.($mode === 'daily' ? $this->dailyKey() : 'infinite');
     }
 
     private function feedback(Mushroom $guess, Mushroom $target): array

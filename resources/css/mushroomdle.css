@@ -342,3 +342,130 @@ button:disabled {
         min-height: 44px;
     }
 }
+
+/* Stats page */
+.result a {
+    display: block;
+    margin-top: 6px;
+    color: #542c13;
+    font-weight: 400;
+}
+
+.stats-heading {
+    margin: 26px 0 10px;
+    color: #542c13;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .4px;
+    text-transform: uppercase;
+}
+
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 10px;
+    border: 1px solid #d9dde2;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.stat-value {
+    color: #542c13;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.stat-label {
+    margin-top: 4px;
+    color: #65717c;
+    font-size: 13px;
+}
+
+.distribution {
+    display: grid;
+    gap: 6px;
+    padding: 14px;
+    border: 1px solid #d9dde2;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.distribution-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.distribution-label {
+    width: 28px;
+    color: #59636d;
+    font-weight: 700;
+    text-align: right;
+}
+
+.distribution-track {
+    flex: 1;
+}
+
+.distribution-bar {
+    display: block;
+    min-width: 26px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: #7a4420;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: right;
+}
+
+.history {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid #d9dde2;
+    background: #fff;
+}
+
+.history th,
+.history td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #edf0f2;
+    text-align: left;
+}
+
+.history th {
+    color: #59636d;
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+.muted {
+    color: #8a939b;
+    font-style: italic;
+}
+
+.pill {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.pill-solved {
+    background: #198754;
+    color: #fff;
+}
+
+.pill-open {
+    background: #f3ebe4;
+    color: #542c13;
+}

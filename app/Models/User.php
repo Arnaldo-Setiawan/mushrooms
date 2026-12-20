@@ -38,6 +38,21 @@ class User extends Authenticatable
      *
      * @return array<string, string>
      */
+    protected $attributes = ['role' => self::ROLE_USER];
+
+    public const ROLE_USER = 'user';
+    public const ROLE_ADMIN = 'admin';
+
+    public function isAdmin(): bool
+    {
+        return $this->role === self::ROLE_ADMIN;
+    }
+
+    public function mushroomdleGames(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(MushroomdleGame::class);
+    }
+
     protected function casts(): array
     {
         return [

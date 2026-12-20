@@ -4,6 +4,10 @@
 @section('content')
 
     @if ($mushroom)
+        @if (session('pesan'))
+            <div class="alert alert-success">{{ session('pesan') }}</div>
+        @endif
+
         <div class="card mb-3 m-2">
             <div class="row g-0">
                 <div class="col-md-4">
@@ -45,7 +49,7 @@
                             @endforeach
                         </p>
                         <p class="class-text">
-                            Habitats include: 
+                            Habitats include:
                             @foreach ($mushroom->habitat as $habitat)
                                 <span class="badge rounded-pill text-bg-success">
                                     {{ $habitats[$habitat] }}
@@ -61,7 +65,19 @@
 
                             coloured spores.
                         </p>
-                        <a href={{ $mushroom->wikipedia_link }}>More information</a>
+                        <a href={{ $mushroom->wikipedia_link }} class="btn btn-primary">More information on Wikipedia</a>
+
+                        <!-- update button, only shows if admin -->
+                        <a href="{{ route('mushrooms.edit', $mushroom->id) }}" class="btn btn-warning">Update</a>
+
+                        <!-- delete button, only shows if admin -->
+                        <form action="{{ route('mushrooms.destroy', ['mushroom' => $mushroom->id]) }}" method="POST">
+                            @method('DELETE')
+                            @csrf
+                            <button type="submit" class="btn btn-danger">Delete</button>
+                        </form>
+
+
                     </div>
 
                     <div class="row row-cols-1 row-cols-md-3 g-4 m-2">
@@ -139,7 +155,7 @@
                                     <p class="card-text">
                                         @if ($mushroom->stem->stem_height == '[?]')
                                             Stem does not have a determinate height.
-                                        
+
                                         @elseif(count($mushroom->stem->stem_height) == 1)
                                             Height averages around {{ $mushroom->stem->stem_height[0] }}mm.
                                         @else
@@ -148,19 +164,19 @@
                                         @endif
                                     </p>
                                     <p class="card-text">
-                                        @if ($mushroom->stem->stem_width == '[?]'||$mushroom->stem->stem_width == NULL)
+                                        @if ($mushroom->stem->stem_width == '[?]' || $mushroom->stem->stem_width == NULL)
                                             Stem does not have a determinate width.
                                         @elseif(count($mushroom->stem->stem_width) == 1)
                                             Width averages around {{ $mushroom->stem->stem_width[0] }}mm.
                                         @else
-                                        Width ranges from {{ $mushroom->stem->stem_width[0] }} mm to
-                                        {{ $mushroom->stem->stem_width[1] }} mm.
+                                            Width ranges from {{ $mushroom->stem->stem_width[0] }} mm to
+                                            {{ $mushroom->stem->stem_width[1] }} mm.
                                         @endif
                                     </p>
                                     <p class="card-text">
                                         Root traits:
                                         <br>
-                                        
+
                                         @foreach ($mushroom->stem->stem_root as $sr)
                                             <span class="badge text-bg-success">{{ $stemRoot[$sr] }}</span>
 

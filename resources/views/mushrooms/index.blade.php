@@ -2,7 +2,9 @@
 
 @section('title', 'Mushrooms')
 @section('content')
-
+    @if (session('pesan'))
+        <div class="alert alert-success">{{ session('pesan') }}</div>
+    @endif
     @include('mushrooms.searchtry')
 
     <div class="container-fluid">
@@ -31,34 +33,35 @@
 
 
                         <p class="card-text">{{ $mushroom->edibility_notes}}</p>
-                        <a href="{{ route('mushrooms.info', $mushroom->slug) }}" class="btn" style="background-color: #cea36f">More info</a>
+                        <a href="{{ route('mushrooms.info', $mushroom->slug) }}" class="btn"
+                            style="background-color: #cea36f">More info</a>
                         <!-- <p class="card-text">
-                        <ul>
-                            @foreach ($mushroom->season as $season)
-                                @if ($season == 's')
-                                    <li>Spring</li>
-                                @endif
-                                @if ($season == 'u')
-                                    <li>Summer</li>
-                                @endif
-                                @if ($season == 'a')
-                                    <li>Autumn</li>
-                                @endif
-                                @if ($season == 'w')
-                                    <li>Winter</li>
-                                @endif
-                            @endforeach
-                        </ul>
-                        </p> -->
+                                <ul>
+                                    @foreach ($mushroom->season as $season)
+                                        @if ($season == 's')
+                                            <li>Spring</li>
+                                        @endif
+                                        @if ($season == 'u')
+                                            <li>Summer</li>
+                                        @endif
+                                        @if ($season == 'a')
+                                            <li>Autumn</li>
+                                        @endif
+                                        @if ($season == 'w')
+                                            <li>Winter</li>
+                                        @endif
+                                    @endforeach
+                                </ul>
+                                </p> -->
 
                         <!-- @if ($mushroom->enrichable)
-                            <p class="card-text">
-                                Enrichable
-                            </p>
-                        @endif
-                        @foreach ($mushroom->cap->cap_color as $cap_color)
-                        <p>{{ $cap_color }}</p>
-                        @endforeach -->
+                                    <p class="card-text">
+                                        Enrichable
+                                    </p>
+                                @endif
+                                @foreach ($mushroom->cap->cap_color as $cap_color)
+                                <p>{{ $cap_color }}</p>
+                                @endforeach -->
 
                     </div>
                 </div>

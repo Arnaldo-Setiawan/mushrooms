@@ -1515,7 +1515,7 @@
     "id": "169",
     "mushroom_id": "169",
     "name": "Silver Leaf Fungus",
-    "cap_size": "[?]",
+    "cap_size": "[]",
     "cap_shape": "[\"f\"]",
     "cap_suriace": "[\"l\"]",
     "cap_color": "[\"g\"]"

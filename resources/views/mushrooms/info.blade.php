@@ -63,7 +63,7 @@
                         </p>
                         <a href={{ $mushroom->wikipedia_link }}>More information</a>
                         @auth
-                            @if (auth()->user()->role === 'admin')
+                            @if (auth()->user()->isAdmin())
                                 <div class="mt-3 d-flex gap-2">
                                     <a href="{{ route('mushrooms.edit', $mushroom) }}" class="btn btn-primary">Edit</a>
                                     <form method="POST" action="{{ route('mushrooms.destroy', $mushroom) }}"
@@ -84,7 +84,7 @@
                                 <div class="card-body">
                                     <h5 class="card-title">Cap Notes</h5>
                                     <p class="card-text">
-                                        @if ($mushroom->cap->cap_size == '[?]')
+                                        @if (empty($mushroom->cap->cap_size))
                                             Cap does not have a determinate diameter.
                                         @elseif(count($mushroom->cap->cap_size) == 1)
                                             Cap diameter is {{ $mushroom->cap->cap_size[0] }}cm.
@@ -165,7 +165,7 @@
                                         @endif
                                     </p>
                                     <p class="card-text">
-                                        @if ($mushroom->stem->stem_width == '[?]')
+                                        @if (empty($mushroom->stem->stem_width))
                                             Stem does not have a determinate Width.
                                         @elseif(count($mushroom->stem->stem_width) == 1)
                                             Width averages around {{ $mushroom->stem->stem_width[0] }}mm.

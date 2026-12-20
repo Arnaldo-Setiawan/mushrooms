@@ -10,7 +10,7 @@ class AdminMiddleware
 {
     public function handle(Request $request, Closure $next): Response
     {
-        if ($request->user()->role !== 'admin') {
+        if (! $request->user()?->isAdmin()) {
             return redirect()->route('mushrooms.index')
                 ->with('status', 'Access denied. This page is for admins only.');
         }

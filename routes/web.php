@@ -26,6 +26,9 @@ Route::get('/mushrooms/search', [MushroomController::class, 'search'])->name('mu
 Route::get('/mushroomdle', [MushroomdleController::class, 'index'])->name('mushroomdle.index');
 Route::post('/mushroomdle/guess', [MushroomdleController::class, 'guess'])->name('mushroomdle.guess');
 Route::post('/mushroomdle/new', [MushroomdleController::class, 'newGame'])->name('mushroomdle.new');
+Route::get('/mushroomdle/stats', [MushroomdleController::class, 'stats'])
+    ->middleware('auth')
+    ->name('mushroomdle.stats');
 
 Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/mushrooms/create', [MushroomController::class, 'create'])->name('mushrooms.createform');

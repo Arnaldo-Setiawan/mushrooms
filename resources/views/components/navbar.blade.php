@@ -10,13 +10,10 @@
           <a class="nav-link active" aria-current="page" href="/mushrooms">Home</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="{{ route('mushrooms.search') }}">Search</a>
-        </li>
-        <li class="nav-item">
           <a class="nav-link" href="{{ route('mushroomdle.index') }}">Mushroomdle</a>
         </li>
         @auth
-          @if (auth()->user()->role === 'admin')
+          @if (auth()->user()->isAdmin())
             <li class="nav-item">
               <a class="nav-link" href="{{ route('mushrooms.createform') }}">Add mushroom</a>
             </li>
@@ -41,7 +38,12 @@
           <li class="nav-item"><a class="nav-link" href="{{ route('register') }}">Register</a></li>
         @else
           <li class="nav-item">
-            <span class="navbar-text me-3">{{ auth()->user()->name }} ({{ auth()->user()->role }})</span>
+            <span class="nav-link text-white">
+              {{ auth()->user()->name }}
+              @if (auth()->user()->isAdmin())
+                <span class="badge ms-1" style="background-color: #cea36f;">Admin</span>
+              @endif
+            </span>
           </li>
           <li class="nav-item">
             <form method="POST" action="{{ route('logout') }}">

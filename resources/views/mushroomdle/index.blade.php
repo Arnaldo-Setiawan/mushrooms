@@ -21,6 +21,9 @@
             <strong>
                 {{ $mode === 'daily' ? 'Daily #' . $dayNumber : 'Infinite' }}
                 &bull; Guesses: {{ $guessCount }}
+                @if ($streak !== null)
+                    &bull; Streak: {{ $streak }} {{ $streak === 1 ? 'day' : 'days' }}
+                @endif
             </strong>
             <div class="toolbar-actions">
                 <details class="help">
@@ -31,6 +34,9 @@
                    class="{{ $mode === 'daily' ? 'active' : '' }}">Daily</a>
                 <a href="{{ route('mushroomdle.index', ['mode' => 'infinite']) }}"
                    class="{{ $mode === 'infinite' ? 'active' : '' }}">Infinite</a>
+                @auth
+                    <a href="{{ route('mushroomdle.stats') }}">Stats</a>
+                @endauth
             </div>
         </nav>
 
@@ -79,6 +85,9 @@
         @if ($isSolved)
             <div class="result" role="status">
                 {{ $mode === 'daily' ? "You found today's mushroom!" : 'You found the mushroom!' }}
+                @if ($savesProgress)
+                    <a href="{{ route('mushroomdle.stats') }}">See your stats</a>
+                @endif
             </div>
             @if ($mode === 'infinite')
                 <form method="POST" action="{{ route('mushroomdle.new') }}">
@@ -131,6 +140,10 @@
                 </tbody>
             </table>
         </div>
+
+        @unless ($savesProgress)
+            <p class="footer"><a href="{{ route('login') }}">Log in</a> or <a href="{{ route('register') }}">register</a> to save your progress.</p>
+        @endunless
 
         <footer class="footer">{{ $mushrooms->count() }} mushrooms in database &bull; New daily mushroom at midnight</footer>
     </main>

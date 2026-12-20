@@ -1644,7 +1644,7 @@
     "mushroom_id": "165",
     "name": "Cauliflower Fungus",
     "stem_height": "[10,20]",
-    "stem_width": "[?]",
+    "stem_width": "[]",
     "stem_root": "[\"r\"]",
     "stem_surface": "[\"e\"]",
     "stem_color": "[\"?\"]"

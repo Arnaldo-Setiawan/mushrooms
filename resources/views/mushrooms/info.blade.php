@@ -62,9 +62,23 @@
                             coloured spores.
                         </p>
                         <a href={{ $mushroom->wikipedia_link }}>More information</a>
+                        @auth
+                            @if (auth()->user()->role === 'admin')
+                                <div class="mt-3 d-flex gap-2">
+                                    <a href="{{ route('mushrooms.edit', $mushroom) }}" class="btn btn-primary">Edit</a>
+                                    <form method="POST" action="{{ route('mushrooms.destroy', $mushroom) }}"
+                                        onsubmit="return confirm('Delete this mushroom?')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-danger">Delete</button>
+                                    </form>
+                                </div>
+                            @endif
+                        @endauth
                     </div>
 
                     <div class="row row-cols-1 row-cols-md-3 g-4 m-2">
+                        @if ($mushroom->cap)
                         <div class="col">
                             <div class="card">
                                 <div class="card-body">
@@ -95,6 +109,8 @@
                                 </div>
                             </div>
                         </div>
+                        @endif
+                        @if ($mushroom->gill)
                         <div class="col">
                             <div class="card">
                                 <div class="card-body">
@@ -131,6 +147,8 @@
                                 </div>
                             </div>
                         </div>
+                        @endif
+                        @if ($mushroom->stem)
                         <div class="col">
                             <div class="card">
                                 <div class="card-body">
@@ -187,6 +205,8 @@
                                 </div>
                             </div>
                         </div>
+                        @endif
+                        @if ($mushroom->veil)
                         <div class="col">
                             <div class="card">
                                 <div class="card-body">
@@ -205,6 +225,8 @@
                                 </div>
                             </div>
                         </div>
+                        @endif
+                        @if ($mushroom->ring)
                         <div class="col">
                             <div class="card">
                                 <div class="card-body">
@@ -233,6 +255,7 @@
 
                                     </p>
                                 </div>
+                                @endif
                             </div>
                         </div>
                     </div>

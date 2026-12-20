@@ -4,18 +4,19 @@ namespace App\Http\Controllers;
 
 use App\Models\Mushroom;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Illuminate\View\View;
 
 class MushroomController extends Controller
 {
-    //
-    public function index()
+    public function index(): View
     {
-        $mushrooms = Mushroom::all();
-        return view('mushrooms.index', ['mushrooms' => $mushrooms]);
+        return view('mushrooms.index', ['mushrooms' => Mushroom::all()]);
     }
-    public function search(Request $request)
+
+    public function search(Request $request): View
     {
         $filters = $request->validate([
             'searchName' => ['nullable', 'string', 'max:100'],
@@ -29,8 +30,8 @@ class MushroomController extends Controller
         $mushrooms = Mushroom::query()
             ->when($filters['searchName'] ?? null, function (Builder $query, string $searchName) {
                 $query->where(function (Builder $query) use ($searchName) {
-                    $query->where('name', 'like', '%' . $searchName . '%')
-                        ->orWhere('genus_name', 'like', '%' . $searchName . '%');
+                    $query->where('name', 'like', '%'.$searchName.'%')
+                        ->orWhere('genus_name', 'like', '%'.$searchName.'%');
                 });
             })
             ->when($filters['searchEdible'] ?? null, function (Builder $query, string $edibility) {
@@ -56,143 +57,106 @@ class MushroomController extends Controller
         return view('mushrooms.index', ['mushrooms' => $mushrooms]);
     }
 
-    public function filter(Request $request)
+    public function filter(Request $request): View
     {
         $search = $request->input('search');
-        print ($request->getContent());
-        $results = Mushroom::where('name', 'like', '%' . $search . '%')->
-            orWhere('book_name', 'like', '%' . $search . '%')->get();
+        $results = Mushroom::where('name', 'like', '%'.$search.'%')
+            ->orWhere('book_name', 'like', '%'.$search.'%')
+            ->get();
+
         return view('mushrooms.index', ['mushrooms' => $results]);
     }
 
-    #return attributes
-
-    public function info($id)
+    public function create(): View
     {
-        $mushroom = Mushroom::find($id);
-        // $capshape=include('C:\xampp\htdocs\mushrooms\database\data\label_maps.php');
+        return view('mushrooms.createform', $this->formOptions() + ['mushroom' => null]);
+    }
 
-        $capshape = [
-            'b' => 'bell',
-            'c' => 'conical',
-            'x' => 'convex',
-            'f' => 'flat',
-            's' => 'sunken',
-            'p' => 'spherical',
-            'o' => 'others',
-            'd'=> 'depressed',
-            '?'=>'indeterminate',
-            'e'=>'elongated',
-            'r'=>'branching'
+    public function store(Request $request): RedirectResponse
+    {
+        $data = $this->validatedMushroomData($request);
+        $data['book_name'] = $data['name'];
+        $data['poisonous'] = $data['edibility'] === 'p' ? 'p' : 'n';
+        $data['enrichable'] = false;
 
-        ];
-        $capsurface = [
-            'f'=>'none',
-            'i' => 'fibrous',
-            'g' => 'grooves',
-            'y' => 'scaly',
-            's' => "smooth",
-            'd' => 'dry',
-            'h' => "shiny",
-            'l' => "leathery",
-            'k' => 'silky',
-            't' => 'sticky',
-            'w' => 'wrinkled',
-            'e' => 'fleshy',
-            '?'=>'indeterminate'
-        ];
-        $available_colors = [
-            'n' => 'brown',
-            'b' => 'buff',
-            "g" => 'gray',
-            'r' => 'green',
-            'p' => 'pink',
-            'u' => 'purple',
-            'e' => 'red',
-            'w' => 'white',
-            'y' => 'yellow',
-            'l' => 'blue',
-            'o' => 'orange',
-            'k' => 'black',
-            'f'=>'none',
-            '?'=>'indeterminate'
-        ];
-        $gillAttachment=[
-            'a' => 'adnate',
-            'x'=>'adnexed',
-            'd'=>'decurrent',
-            'e'=> 'free',
-            's'=>'sinuate',
-            'p'=>'pores',
-            'f'=>'none',
-            '?'=>'unknown'
-        ];
-        $gillSpacing=[
-            'c'=>'close',
-            'd'=>'distant',
-            '?'=>'indeterminate',
-            'f'=>'No gills'
-        ];
+        $mushroom = Mushroom::create($data);
 
-        $stemRoot=[
-            'b'=>'bulbous',
-            's'=>'swollen',
-            'c'=>'club',
-            'u'=>'cup',
-            'e'=>'equal',
-            'z'=>'rhizomorphs',
-            'r'=>'rooted',
-            '?'=>'indeterminate',
-            'f'=>'indeterminate'
-        ];
-        $ringType=[
-            'c'=>'cobwebby',
-            'e'=>'evanescent',
-            'r'=>'flaring',
-            'g'=>'grooved',
-            'l'=>'large',
-            'p'=>'pendant',
-            's'=>'sheathing',
-            'z'=>'zone',
-            'y'=>'scaly',
-            'm'=>'movable',
-            'n'=>'none',
-            '?'=>'unknown',
-            'f'=>'indeterminate'
-        ];
-        $veilType=[
-        'u'=>'universal',
-        'p'=>'partial',
-        '?'=>'indeterminate'
-        ];
+        return redirect()->route('mushrooms.info', $mushroom->id)
+            ->with('success', 'Mushroom created successfully.');
+    }
 
-        $habitats=[
-            'g'=>'grasses',
-            'l'=>'leaves',
-            'm'=>'meadows',
-            'p'=>'paths',
-            'h'=>'heaths',
-            'u'=>'urban',
-            'w'=>'waste',
-            'd'=>'woods',
-            '?'=> 'indeterminate'
-        ];
+    public function edit(Mushroom $mushroom): View
+    {
+        return view('mushrooms.createform', $this->formOptions() + ['mushroom' => $mushroom]);
+    }
 
-        #load from cap
-        return view(
-            'mushrooms.info',
-            [
-                'mushroom' => $mushroom,
-                'capshape' => $capshape,
-                'capsurface' => $capsurface,
-                'available_colors'=>$available_colors,
-                'gillA'=>$gillAttachment,
-                'gillSpacing'=>$gillSpacing,
-                'stemRoot'=>$stemRoot,
-                'ringType'=>$ringType,
-                'veilType'=>$veilType,
-                'habitats'=>$habitats
-            ]
-        );
+    public function update(Request $request, Mushroom $mushroom): RedirectResponse
+    {
+        $data = $this->validatedMushroomData($request);
+        $data['book_name'] = $data['name'];
+        $data['poisonous'] = $data['edibility'] === 'p' ? 'p' : 'n';
+        $mushroom->update($data);
+
+        return redirect()->route('mushrooms.info', $mushroom->id)
+            ->with('success', 'Mushroom updated successfully.');
+    }
+
+    public function destroy(Mushroom $mushroom): RedirectResponse
+    {
+        $mushroom->delete();
+
+        return redirect()->route('mushrooms.index')
+            ->with('success', 'Mushroom deleted successfully.');
+    }
+
+    public function info(int $id): View
+    {
+        $mushroom = Mushroom::findOrFail($id);
+        require_once app_path('Helpers/commonlists.php');
+
+        return view('mushrooms.info', [
+            'mushroom' => $mushroom,
+            'capshape' => getcapShape(),
+            'capsurface' => getcapSurface(),
+            'available_colors' => getAvailableColors(),
+            'gillA' => getgillAttachment(),
+            'gillSpacing' => getgillSpacing(),
+            'stemRoot' => getstemRoot(),
+            'ringType' => getringType(),
+            'veilType' => getveilType(),
+            'habitats' => gethabitats(),
+        ]);
+    }
+
+    private function validatedMushroomData(Request $request): array
+    {
+        return $request->validate([
+            'name' => ['required', 'string', 'max:100'],
+            'image_link' => ['required', 'string', 'max:200'],
+            'wikipedia_link' => ['required', 'string', 'max:2000'],
+            'genus_name' => ['required', 'string', 'max:100'],
+            'specific_name' => ['required', 'string', 'max:100'],
+            'edibility' => ['required', Rule::in(['e', 'i', 'p'])],
+            'edibility_notes' => ['required', 'string', 'max:1000'],
+            'has_bruises' => ['required', 'boolean'],
+            'season' => ['required', 'array', 'min:1'],
+            'season.*' => [Rule::in(['s', 'u', 'a', 'w'])],
+            'habitat' => ['required', 'array', 'min:1'],
+            'habitat.*' => [Rule::in(['g', 'l', 'm', 'p', 'h', 'u', 'w', 'd', '?'])],
+            'spore_print' => ['required', 'array', 'min:1'],
+            'spore_print.*' => [Rule::in(['n', 'b', 'g', 'r', 'p', 'u', 'e', 'w', 'y', 'l', 'o', 'k', 'f', '?'])],
+        ]);
+    }
+
+    private function formOptions(): array
+    {
+        require_once app_path('Helpers/commonlists.php');
+
+        return [
+            'available_colors' => getAvailableColors(),
+            'habitats' => gethabitats(),
+            'seasons' => getSeasons(),
+            'edibilities' => getEdibility(),
+        ];
     }
 }

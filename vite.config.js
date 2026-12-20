@@ -7,6 +7,8 @@ export default defineConfig({
             input: [
                 'resources/sass/app.scss',
                 'resources/js/app.js',
+                'resources/css/mushroomdle.css',
+                'resources/js/mushroomdle.js',
             ],
             refresh: true,
         }),

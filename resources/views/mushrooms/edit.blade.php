@@ -160,8 +160,6 @@
                     <h5>Cap Size (diameter in cm)</h5>
                     <div class="mb-3">
                         <label for="cap_size_min" class="form-label">Set minimum</label>
-                        <!-- <p>{{$mushroom->cap->cap_size[0]}}</p>
-                        <p>{{$mushroom->cap->cap_size[1]}}</p> -->
                         <input type="number" class="form-control" id="cap_size_min" aria-describedby="emailHelp"
                             name="cap_size_min" min="0" max="99" step="0.01" value="{{old('cap_size_min') ?? $mushroom->cap->cap_size[0]??0}}">
                                 <!-- <span id="passwordHelpInline" class="form-text">Must be 8-20 characters long.</span> -->
